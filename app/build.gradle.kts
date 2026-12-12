@@ -28,8 +28,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     // JADX: DEX/APK to readable Java (official library modules).
-    implementation("io.github.skylot:jadx-core:1.5.7")
-    implementation("io.github.skylot:jadx-dex-input:1.5.7")
+    implementation("io.github.skylot:jadx-core:1.5.6")
+    implementation("io.github.skylot:jadx-dex-input:1.5.6")
 
     // Apktool: resources, binary XML and smali decoding.
     implementation("org.apktool:apktool-lib:2.12.1")
