@@ -1,4 +1,4 @@
-package com.habib.apkextractor
+1package com.habib.apkextractor
 
 import brut.androlib.ApkDecoder
 import jadx.api.JadxArgs
@@ -9,6 +9,8 @@ import java.io.FileOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import brut.directory.ExtFile
+import brut.androlib.Config
 
 object ApkExtraction {
     fun run(apk: File, work: File): File {
@@ -33,7 +35,10 @@ object ApkExtraction {
         // Apktool decodes resources, manifest, binary XML and smali.
         val apktoolOut = File(out, "Apktool_Decoded")
         apktoolOut.mkdirs()
-        ApkDecoder(apk).decode(apktoolOut)
+        ApkDecoder(
+    ExtFile(apk),
+    Config()
+).decode(apktoolOut)
 
         val readme = File(out, "README.txt")
         readme.writeText(
