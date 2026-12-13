@@ -104,3 +104,5 @@ class MainActivity : AppCompatActivity() {
 
     status.text = "خطای استخراج:\n$details"
 }
+    }
+}
