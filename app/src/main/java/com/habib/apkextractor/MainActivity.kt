@@ -1,5 +1,6 @@
 package com.habib.apkextractor
 
+import android.util.Log
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -93,8 +94,13 @@ class MainActivity : AppCompatActivity() {
                 progress.progress = 100
                 saveZip.launch("APK_EXTRACTOR_PRO_output.zip")
             } catch (e: Throwable) {
-                status.text = "استخراج با خطا متوقف شد: ${e.message ?: e.javaClass.simpleName}"
-            }
+    Log.e("APK_EXTRACTOR", "Extraction failed", e)
+
+    val details = generateSequence(e) { it.cause }
+        .map {
+            "${it.javaClass.simpleName}: ${it.message}"
         }
-    }
+        .joinToString("\n")
+
+    status.text = "خطای استخراج:\n$details"
 }
