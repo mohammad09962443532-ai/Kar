@@ -103,6 +103,6 @@ class MainActivity : AppCompatActivity() {
         .joinToString("\n")
 
     status.text = "خطای استخراج:\n$details"
-}
+        }
     }
 }
